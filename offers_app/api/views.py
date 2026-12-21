@@ -52,15 +52,15 @@ class OfferListCreateView(generics.ListCreateAPIView):
         queryset = super().get_queryset()
 
         creator_id_param = self.request.query_params.get("creator_id")
-        if creator_id_param is not None:
+        if creator_id_param:
             queryset = queryset.filter(user_id=creator_id_param)
 
         min_price_param = self.request.query_params.get("min_price")
-        if min_price_param is not None:
+        if min_price_param:
             queryset = queryset.filter(min_price__gte=min_price_param)
 
         max_delivery_time = self.request.query_params.get("max_delivery_time")
-        if max_delivery_time is not None:
+        if max_delivery_time:
             queryset = queryset.filter(
                 min_delivery_time__lte=max_delivery_time
             )
