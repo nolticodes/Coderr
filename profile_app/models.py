@@ -9,7 +9,7 @@ class Profile(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     first_name = models.CharField(max_length=50, blank=True, default="")
     last_name = models.CharField(max_length=50, blank=True, default="")
-    file = models.CharField(max_length=50)
+    file = models.ImageField(upload_to="profiles/", blank=True, max_length=255)
     uploaded_at = models.DateTimeField(null=True, blank=True, editable=False)
     location = models.CharField(max_length=50, blank=True, default="")
     tel = models.CharField(max_length=50, blank=True, default="")

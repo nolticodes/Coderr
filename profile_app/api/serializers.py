@@ -57,6 +57,7 @@ class PatchProfileDetailsRequestSerializer(serializers.ModelSerializer):
         fields = [
             "first_name",
             "last_name",
+            "file",
             "location",
             "tel",
             "description",
