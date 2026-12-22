@@ -11,7 +11,12 @@ class Offer(models.Model):
         on_delete=models.CASCADE,
     )
     title = models.CharField(max_length=255)
-    image = models.CharField(blank=True, null=True)
+    image = models.ImageField(
+        upload_to="offers/",
+        max_length=255,
+        blank=True,
+        null=True,
+    )
     description = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

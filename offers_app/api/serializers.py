@@ -193,6 +193,7 @@ class PatchOfferDetailsRequestSerializer(serializers.ModelSerializer):
         model = Offer
         fields = [
             "title",
+            "image",
             "details"
         ]
 
